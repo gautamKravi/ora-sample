@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gitea Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🚀 Gitea Migration Dashboard</h1>
+    <h3>Organization: <span id="orgName">Loading...</span></h3>
+
+    <div class="info-box">
+        <p>🔐 Only Admin can push to main branch</p>
+        <p>📌 Developers must create PR</p>
+        <p>⚠️ Validate branch before repo creation</p>
+    </div>
+
+    <input type="file" id="fileInput">
+    <button onclick="uploadFile()">Upload Excel</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SL</th>
+                <th>Service</th>
+                <th>Branch</th>
+                <th>Validate</th>
+                <th>Action</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+    </table>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

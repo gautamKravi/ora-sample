@@ -1,0 +1,43 @@
+body {
+    font-family: Arial;
+    background: #f5f7fb;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+h1 {
+    color: #2c3e50;
+}
+
+.info-box {
+    background: #eaf4ff;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    background: #3498db;
+    color: white;
+}
+
+button:disabled {
+    background: gray;
+}
