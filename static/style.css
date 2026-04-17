@@ -1,6 +1,7 @@
 body {
-    font-family: Arial;
-    background: #f5f7fb;
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f7fb;
+    margin: 0;
 }
 
 .container {
@@ -10,34 +11,80 @@ body {
 
 h1 {
     color: #2c3e50;
+    margin-top: 20px;
 }
 
+/* ORG CARD */
+.org-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    flex: 1;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.success { color: green; }
+.failed { color: red; }
+
+/* INFO BOX */
 .info-box {
-    background: #eaf4ff;
-    padding: 10px;
+    background: #eaf3ff;
+    padding: 15px;
     border-radius: 10px;
     margin-bottom: 20px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-}
-
-th, td {
-    padding: 10px;
-    border: 1px solid #ddd;
+/* UPLOAD */
+.upload-box {
+    margin-bottom: 20px;
 }
 
 button {
-    padding: 6px 10px;
-    border-radius: 6px;
+    padding: 10px 15px;
+    border-radius: 8px;
     border: none;
     background: #3498db;
     color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2980b9;
 }
 
 button:disabled {
     background: gray;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f0f4f8;
 }

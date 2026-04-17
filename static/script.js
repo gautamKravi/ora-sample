@@ -1,5 +1,8 @@
 let dataTable = [];
 
+let success = 0;
+let failed = 0;
+
 // INIT ORG
 window.onload = function() {
     fetch("/init_org")
@@ -23,11 +26,15 @@ function uploadFile() {
     .then(res => res.json())
     .then(data => {
         dataTable = data;
+        document.getElementById("total").innerText = data.length;
+
+        document.getElementById("uploadBtn").disabled = true;
+
         renderTable();
     });
 }
 
-// RENDER TABLE
+// TABLE
 function renderTable() {
     let tbody = document.getElementById("tbody");
     tbody.innerHTML = "";
@@ -38,40 +45,22 @@ function renderTable() {
         tr.innerHTML = `
             <td>${i+1}</td>
             <td>${row.service}</td>
-            <td><input value="${row.branch}" ${row.locked ? "disabled":""}
-                onchange="updateBranch(${i}, this.value)"></td>
-
-            <td>
-                <button onclick="validate(${i}, true)">Yes</button>
-                <button onclick="validate(${i}, false)">No</button>
-            </td>
-
-            <td>
-                <button onclick="processRow(${i})" ${!row.locked ? "disabled":""}>
-                    Create Repo
-                </button>
-            </td>
-
+            <td>${row.branch}</td>
             <td id="status-${i}">${row.status}</td>
+            <td>
+                <button onclick="processRow(${i})">Run</button>
+            </td>
         `;
 
         tbody.appendChild(tr);
     });
 }
 
-function updateBranch(i, val) {
-    dataTable[i].branch = val;
-}
-
-function validate(i, val) {
-    dataTable[i].locked = val;
-    renderTable();
-}
-
+// PROCESS
 function processRow(i) {
     let row = dataTable[i];
-
     let status = document.getElementById(`status-${i}`);
+
     status.innerHTML = "⏳ Processing...";
 
     fetch("/process", {
@@ -81,10 +70,23 @@ function processRow(i) {
     })
     .then(res => res.json())
     .then(data => {
-        if (data.status === "completed") {
-            status.innerHTML = "✔ Done";
+
+        if (data.status === "exists") {
+            status.innerHTML = "⚠️ Repository already created";
+        }
+        else if (data.status === "completed") {
+            status.innerHTML = "✔ Success";
+            success++;
         } else {
             status.innerHTML = "❌ Failed";
+            failed++;
         }
+
+        updateStats();
     });
+}
+
+function updateStats() {
+    document.getElementById("success").innerText = success;
+    document.getElementById("failed").innerText = failed;
 }

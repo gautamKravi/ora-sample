@@ -1,34 +1,54 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Gitea Dashboard</title>
+    <title>Automated Code Migration Dashboard</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
 <div class="container">
 
-    <h1>🚀 Gitea Migration Dashboard</h1>
-    <h3>Organization: <span id="orgName">Loading...</span></h3>
+    <h1>Automated Code Migration Dashboard</h1>
 
-    <div class="info-box">
-        <p>🔐 Only Admin can push to main branch</p>
-        <p>📌 Developers must create PR</p>
-        <p>⚠️ Validate branch before repo creation</p>
+    <div class="org-card">
+        <h3>Active Organization: <span id="orgName">Loading...</span></h3>
     </div>
 
-    <input type="file" id="fileInput">
-    <button onclick="uploadFile()">Upload Excel</button>
+    <!-- STATUS DASHBOARD -->
+    <div class="stats">
+        <div class="card">Total: <span id="total">0</span></div>
+        <div class="card success">Success: <span id="success">0</span></div>
+        <div class="card failed">Failed: <span id="failed">0</span></div>
+    </div>
 
+    <!-- INSTRUCTIONS -->
+    <div class="info-box">
+        <h3>⚙️ System Guidelines</h3>
+        <ul>
+            <li>Without RBAC → Unauthorized users may push code (security risk)</li>
+            <li>Without branch protection → Direct commits to main may break production</li>
+            <li>Only Admin can merge PRs into main branch</li>
+            <li>This system creates repo → pulls code → pushes to main branch</li>
+        </ul>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="upload-box">
+        <input type="file" id="fileInput">
+        <button id="uploadBtn" onclick="uploadFile()">
+            Create Repository and Push Code
+        </button>
+    </div>
+
+    <!-- TABLE -->
     <table>
         <thead>
             <tr>
                 <th>SL</th>
                 <th>Service</th>
                 <th>Branch</th>
-                <th>Validate</th>
-                <th>Action</th>
                 <th>Status</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody id="tbody"></tbody>

@@ -68,19 +68,26 @@ def process():
 
     repo = f"ngrp_ora_{service}_msvc"
 
-    if not create_repo(repo):
-        return jsonify({"status": "repo_failed"})
+    # CHECK IF REPO EXISTS
+    check = requests.get(
+        f"{GITEA_URL}/api/v1/repos/{ORG_NAME}/{repo}",
+        headers=HEADERS
+    )
 
+    if check.status_code == 200:
+        return jsonify({"status": "exists"})
+
+    # CREATE
+    if not create_repo(repo):
+        return jsonify({"status": "failed"})
+
+    # PUSH
     used_branch = push_code(repo, branch, service)
 
     if not used_branch:
-        return jsonify({"status": "branch_failed"})
+        return jsonify({"status": "failed"})
 
-    return jsonify({
-        "status": "completed",
-        "repo": repo,
-        "branch": "main"
-    })
+    return jsonify({"status": "completed"})
 
 
 if __name__ == "__main__":
